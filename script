@@ -1,0 +1,19 @@
+import hashlib
+
+# Original data
+data = input("Enter data: ")
+
+# Generate hash
+original_hash = hashlib.sha256(data.encode()).hexdigest()
+
+print("Original Hash:", original_hash)
+
+# Verify data
+new_data = input("Enter data again for verification: ")
+
+new_hash = hashlib.sha256(new_data.encode()).hexdigest()
+
+if original_hash == new_hash:
+    print("Data Integrity Maintained")
+else:
+    print("Data Integrity Violated")
